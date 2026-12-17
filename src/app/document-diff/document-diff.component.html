@@ -1,0 +1,61 @@
+<!-- <h3>Old Text</h3>
+<textarea [(ngModel)]="oldText" (input)="generateDiff()" rows="3" cols="50"></textarea>
+
+<h3>New Text</h3>
+<textarea [(ngModel)]="newText" (input)="generateDiff()" rows="3" cols="50"></textarea>
+
+<h3>GitHub Style Diff</h3>
+<div [innerHTML]="diffHtml" class="diff-container"></div> -->
+
+
+
+<div class="meta">
+  <input type="text" pInputText [(ngModel)]="title" placeholder="Version Title" />
+  <textarea rows="2" pInputTextarea [(ngModel)]="description" placeholder="Description"></textarea>
+</div>
+
+<!-- Editor -->
+<p-editor [(ngModel)]="content"></p-editor>
+
+<!-- Save -->
+<p-button label="Save Version" (onClick)="saveVersion()" class="mt-2"></p-button>
+
+<hr />
+
+<h3>Compare Versions</h3>
+
+<!-- Dropdowns for picking versions -->
+<p-select  
+  [options]="versions"
+  [(ngModel)]="v1Index"
+  optionLabel="title"
+  placeholder="Select Old Version">
+</p-select >
+
+<p-select 
+  [options]="versions"
+  [(ngModel)]="v2Index"
+  optionLabel="title"
+  placeholder="Select New Version">
+</p-select>
+
+<p-button label="Compare" (onClick)="compareVersions()"></p-button>
+
+<!-- Diff Result -->
+
+<!-- <p-splitter [style]="{ height: '300px' }" class="mb-8">
+    <ng-template #panel>
+        <div class="flex items-center justify-center h-full">
+            <div class="flex items-center justify-center h-full">
+            <div class="diff-result" style="border: 2px solid lightgray; padding: 5px;" [innerHTML]="diffHtml"></div>
+        </div>
+            
+
+        </div>
+    </ng-template>
+    <ng-template #panel>
+        
+    </ng-template>
+</p-splitter> -->
+<div class="diff-result" style="border: 2px solid lightgray; padding: 5px;" [innerHTML]="diffHtml"></div>
+ 

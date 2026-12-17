@@ -1,0 +1,16 @@
+:host ::ng-deep {
+  ins {
+    background-color: green; /* GitHub green for additions */
+    // color: #24292e;
+    text-decoration: none;
+    margin-right: 2.5px;
+    margin-left: 2.5px;
+  }
+
+  del {
+    background-color: red; /* GitHub red for deletions */
+    text-decoration:none;
+    margin-right: 2.5px;
+    margin-left: 2.5px;
+  }
+}
